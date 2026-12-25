@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initialscale=1.0" />
+    <meta name="description" content="Le Jardin, restaurant méditerranéen." />
+    <title>Le Jardin | Restaurant</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/script.js" defer></script>
+  </head>
+  <body>
+    <header class="header">
+      <a class="logo" href="#accueil">Le Jardin<span>.</span></a
+      ><button
+        class="navtoggle"
+        aria-label="Ouvrir le menu"
+        aria-expanded="false"
+      >
+        ■
+      </button>
+      <nav id="nav">
+        <a href="#accueil">Accueil</a><a href="#carte">La carte</a
+        ><a href="#apropos">À propos</a><a href="#reservation">Réservation</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" id="accueil">
+        <div>
+          <p class="eyebrow">Cuisine méditerranéenne · Tunis</p>
+          <h1>Le goût des bons moments.</h1>
+          <p>
+            Des produits frais, une cuisine généreuse et une atmosphère
+            chaleureuse.
+          </p>
+          <a class="button" href="#carte">Découvrir la carte</a>
+        </div>
+      </section>
+      <section class="section" id="carte">
+        <p class="eyebrow">Fait avec soin</p>
+        <h2>Notre carte</h2>
+        <p class="intro">
+          Une sélection de suggestions — les plats et prix sont modifiables.
+        </p>
+        <div class="menu-grid">
+          <article class="dish">
+            <div
+              class="dish-visual pasta"
+              role="img"
+              aria-label="Illustration de pâtes
+méditerranéennes"
+            >
+              ■
+            </div>
+            <div class="dish-info">
+              <h3>Pâtes du jardin</h3>
+              <p>Pâtes, tomates fraîches, basilic et parmesan.</p>
+              <strong>22 DT</strong>
+            </div>
+          </article>
+          <article class="dish">
+            <div
+              class="dish-visual salad"
+              role="img"
+              aria-label="Illustration de salade
+fraîche"
+            >
+              ■
+            </div>
+            <div class="dish-info">
+              <h3>Salade fraîcheur</h3>
+              <p>Légumes de saison, olives et fromage.</p>
+              <strong>18 DT</strong>
+            </div>
+          </article>
+          <article class="dish">
+            <div
+              class="dish-visual fish"
+              role="img"
+              aria-label="Illustration de poisson grillé"
+            >
+              ■
+            </div>
+            <div class="dish-info">
+              <h3>Poisson grillé</h3>
+              <p>Poisson du jour, citron et légumes.</p>
+              <strong>35 DT</strong>
+            </div>
+          </article>
+          <article class="dish">
+            <div
+              class="dish-visual dessert"
+              role="img"
+              aria-label="Illustration de dessert"
+            >
+              ■
+            </div>
+            <div class="dish-info">
+              <h3>Douceur maison</h3>
+              <p>Une pâtisserie du jour préparée maison.</p>
+              <strong>12 DT</strong>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="about section" id="apropos">
+        <div>
+          <p class="eyebrow">Notre histoire</p>
+          <h2>Bienvenue chez vous.</h2>
+          <p>
+            Le Jardin est un restaurant fictif imaginé pour ce mini-projet.
+            Notre idée : proposer une cuisine simple, de saison et inspirée des
+            saveurs méditerranéennes, dans un cadre convivial.
+          </p>
+        </div>
+        <div class="about-art" aria-hidden="true">■</div>
+      </section>
+      <section class="section booking" id="reservation">
+        <p class="eyebrow">Votre table vous attend</p>
+        <h2>Réserver une table</h2>
+        <form id="booking-form" novalidate>
+          <label for="guest-name">Nom complet</label
+          ><input id="guestname" required minlength="2" /><label
+            for="booking-date"
+            >Date</label
+          ><input id="booking-date" type="date" required /><label for="guests"
+            >Nombre de personnes</label
+          ><input
+            id="guests"
+            type="number"
+            min="1"
+            max="12"
+            value="2"
+            required
+          /><button class="button" type="submit">Envoyer la demande</button>
+          <p id="booking-feedback" role="status"></p>
+        </form>
+      </section>
+    </main>
+    <footer>
+      <strong>Le Jardin.</strong>
+      <p>Horaires : tous les jours, 12h–23h · Téléphone : +216 XX XXX XXX</p>
+      <p>Adresse : à compléter, Tunis · © <span id="year"></span></p>
+    </footer>
+  </body>
+</html>

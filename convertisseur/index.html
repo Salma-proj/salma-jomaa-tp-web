@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,
+    initial-scale=1.0"
+    />
+    <meta
+      name="description"
+      content="Convertisseur de longueur, masse et température.
+    "
+    />
+    <title>Convertisseur d'unités</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/script.js" defer></script>
+  </head>
+  <body>
+    <main class="converter">
+      <header>
+        <p class="eyebrow">Outil pratique</p>
+        <h1>Convertisseur<span>.</span></h1>
+        <p>
+          Convertissez rapidement des unités de longueur, de masse et de
+          température.
+        </p>
+      </header>
+      <section class="panel">
+        <label for="category">Catégorie</label
+        ><select id="category">
+          <option value="length">Longueur</option>
+          <option value="mass">Masse</option>
+          <option value="temperature">Température</option>
+        </select>
+        <div class="fields">
+          <div>
+            <label for="value">Valeur à convertir</label
+            ><input
+              id="value"
+              type="number"
+              step="any"
+              placeholder="Ex. 12.5"
+            />
+          </div>
+          <div>
+            <label for="from-unit">De</label
+            ><select id="from-unit"></select>
+          </div>
+          <div class="swap-wrap">
+            <button id="swap" type="button" aria-label="Inverser les unités">
+              ■
+            </button>
+          </div>
+          <div>
+            <label for="to-unit">Vers</label
+            ><select id="to-unit"></select>
+          </div>
+        </div>
+        <button id="convert" class="convert-button" type="button">
+          Convertir
+        </button>
+        <section class="result" arialive="polite">
+          <p>Résultat</p>
+          <output id="result">—</output
+          ><span id="explanation">Saisissez une valeur pour commencer.</span>
+        </section>
+        <p id="error" role="alert"></p>
+      </section>
+      <p class="note">
+        Les résultats sont arrondis à 6 chiffres après la virgule au maximum.
+      </p>
+    </main>
+  </body>
+</html>

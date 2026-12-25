@@ -1,0 +1,180 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 30px 14px;
+  background: radial-gradient(circle at top, #e8e7ff, #f7f8fc 60%);
+  font: 16px/1.5 Arial, sans-serif;
+  color: #25283c;
+}
+.game {
+  width: min(760px, 100%);
+  margin: auto;
+  text-align: center;
+}
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #7066d8;
+  font-size: 0.78rem;
+  fontweight: bold;
+}
+.game h1 {
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  margin: 4px 0;
+}
+.game header > p:last-child {
+  color: #73788b;
+}
+. scoreboard {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(25px, 10vw, 90px);
+  margin: 30px auto;
+  padding: 22px;
+  background: white;
+  border: 1px solid #e8e8f2;
+  border-radius: 17px;
+  max-width: 500px;
+  box-shadow: 0 12px 30px #34345a0c;
+}
+.scoreboard div:not(.versus) {
+  display: grid;
+  gap: 4px;
+}
+.scoreboard span {
+  color: #777d91;
+}
+.scoreboard strong {
+  font-size: 2.6rem;
+  color: #6258c9;
+}
+.versus {
+  font-weight: bold;
+  color: #a2a4b3;
+}
+.arena {
+  padding: 28px;
+  background: white;
+  border: 1px solid #e8e8f2;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px #34345a0c;
+}
+.prompt {
+  font-weight: bold;
+  font-size: 1.15rem;
+}
+.choices {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.choice {
+  width: 145px;
+  min-height: 125px;
+  border: 2px solid #e7e5fb;
+  border-radius: 14px;
+  background: #f7f6ff;
+  color: #34334f;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.choice:hover {
+  transform: translateY(-5px);
+  bordercolor: #766bd9;
+}
+.choice:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+.choice span {
+  display: block;
+  fontsize: 2.8rem;
+  margin-bottom: 5px;
+}
+.round {
+  margin-top: 24px;
+  padding: 17px;
+  background: #f7f7fc;
+  border-radius: 12px;
+}
+. round p {
+  margin: 4px;
+}
+.moves {
+  color: #777d91;
+  font-size: 0.9rem;
+}
+#round-result {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+.win {
+  color: #25835d;
+}
+.lose {
+  color: #bd4b59;
+}
+.draw {
+  color: #9a762b;
+}
+#winner {
+  font-weight: bold;
+  color: #6258c9;
+  font-size: 1.2rem;
+  min-height: 28px;
+}
+.actions button {
+  margin: 22px 0;
+  background: #6258c9;
+  color: white;
+  border: 0;
+  border-radius: 9px;
+  padding: 12px 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.history {
+  text-align: left;
+  max-width: 500px;
+  margin: 15px auto;
+}
+. history h2 {
+  font-size: 1.2rem;
+}
+.history ol {
+  padding-left: 25px;
+  color: #60677a;
+}
+.history li {
+  padding: 5px 0;
+}
+.empty {
+  color: #999;
+}
+.history li strong {
+  color: #393d55;
+}
+@media (max-width: 520px) {
+  .arena {
+    padding: 20px 12px;
+  }
+  .choice {
+    width: calc(33.33% - 10px);
+    min-width: 85px;
+    min-height: 110px;
+    padding: 8px 3px;
+  }
+  .choice span {
+    font-size: 2.2rem;
+  }
+  .scoreboard {
+    gap: 28px;
+  }
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,
+    initial-scale=1.0"
+    />
+    <meta name="description" content="Application de liste de tâches." />
+    <title>Ma To-do List</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/script.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <p class="eyebrow">Mon espace d'organisation</p>
+        <h1>Mes tâches<span>.</span></h1>
+        <p class="subtitle">
+          Une petite étape à la fois. Organisez votre journée.
+        </p>
+      </header>
+      <form id="task-form">
+        <label class="sr-only" for="task-input">Nouvelle tâche</label
+        ><input
+          id="task-input"
+          type="text"
+          placeholder="Ex. Réviser le chapitre 2..."
+          maxlength="120"
+          autocomplete="off"
+        /><button type="submit">Ajouter</button>
+      </form>
+      <p id="message" role="status"></p>
+      <section class="toolbar">
+        <p id="remaining">0 tâche restante</p>
+        <div class="filters" role="group" arialabel="Filtrer les tâches">
+          <button type="button" data-filter="all" class="active">Toutes</button
+          ><button type="button" data-filter="active">Actives</button
+          ><button type="button" data-filter="done">Terminées</button>
+        </div>
+      </section>
+      <ul id="task-list" aria-label="Liste des tâches"></ul>
+      <div class="bottom">
+        <button id="clear-done" class="textbutton" type="button">
+          Supprimer les tâches terminées</button
+        ><span id="total"></span>
+      </div>
+    </main>
+  </body>
+</html>
