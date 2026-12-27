@@ -1,102 +1,73 @@
-// ===== Jeu Pierre - Feuille - Ciseaux =====
-// Correspondance entre les valeurs JavaScript et les noms affichés.
-const labels = {
-  rock: "Pierre",
-  paper: "Feuille",
-  scissors: "Ciseaux"
-};
-// Chaque valeur indique ce qu'elle bat.
-const beats = {
-  rock: "scissors",
-  paper: "rock",
-  scissors: "paper"
-};
-// Variables du jeu.
+const options = ["pierre", "feuille", "ciseaux"];
+const symbols = { pierre: "■", feuille: "■", ciseaux: "✌■" };
 let playerScore = 0;
 let computerScore = 0;
-let finished = false;
-// Récupération des éléments HTML.
-const playerScoreElement = document.querySelector("#player-score");
-const computerScoreElement = document.querySelector("#computer-score");
-const roundResult = document.querySelector("#round-result");
-const movesElement = document.querySelector("#moves");
-const winnerElement = document.querySelector("#winner");
-const historyElement = document.querySelector("#history");
+let roundNumber = 0;
+const winningScore = 5;
+const playerScoreElement = document.querySelector("#playerScore");
+const computerScoreElement = document.querySelector("#computerScore");
+const roundMessage = document.querySelector("#roundMessage");
+const playerChoiceElement = document.querySelector("#playerChoice");
+const computerChoiceElement = document.querySelector("#computerChoice");
+const roundOutcome = document.querySelector("#roundOutcome");
+const historyList = document.querySelector("#historyList");
 const choiceButtons = document.querySelectorAll(".choice");
-const resetButton = document.querySelector("#reset");
-// Retourne un choix aléatoire de l'ordinateur.
-function getComputerChoice() {
-  const options = Object.keys(labels);
-  const randomIndex = Math.floor(Math.random() * options.length);
-  return options[randomIndex];
+const resetButton = document.querySelector("#resetButton");
+function getWinner(player, computer) {
+ if (player === computer) return "égalité";
+ if (
+ (player === "pierre" && computer === "ciseaux") ||
+ (player === "feuille" && computer === "pierre") ||
+ (player === "ciseaux" && computer === "feuille")
+ ) return "joueur";
+ return "ordinateur";
 }
-// Joue une manche à partir du choix du joueur.
-function play(playerChoice) {
-  // Empêche de jouer après la fin de la partie.
-  if (finished) {
-    return;
-  }
-  const computerChoice = getComputerChoice();
-  let message = "";
-  let outcome = "draw";
-  if (playerChoice === computerChoice) {
-    message = "Égalité !";
-    outcome = "draw";
-  } else if (beats[playerChoice] === computerChoice) {
-    playerScore++;
-    message = "Bravo, vous gagnez cette manche !";
-    outcome = "win";
-  } else {
-    computerScore++;
-    message = "L'ordinateur gagne cette manche !";
-    outcome = "lose";
-  }
-  // Mise à jour des scores et du résultat.
-  playerScoreElement.textContent = playerScore;
-  computerScoreElement.textContent = computerScore;
-  roundResult.textContent = message;
-  roundResult.className = `round-result ${outcome}`;
-  movesElement.textContent =
-    `Vous : ${labels[playerChoice]} · Ordinateur : ${labels[computerChoice]}`;
-  // Ajout de la manche à l'historique.
-  const historyItem = document.createElement("li");
-  historyItem.textContent =
-    `Vous : ${labels[playerChoice]} — Ordinateur : ${labels[computerChoice]} : ${message}`;
-  historyElement.querySelector(".empty")?.remove();
-  historyElement.prepend(historyItem);
-  // Vérification de la victoire finale.
-  if (playerScore === 5 || computerScore === 5) {
-    finished = true;
-    if (playerScore === 5) {
-      winnerElement.textContent = "Félicitations, vous remportez la partie !";
-    } else {
-      winnerElement.textContent = "Partie terminée : l'ordinateur a gagné.";
-Page 6
-    }
+function playRound(playerChoice) {
+ if (playerScore >= winningScore || computerScore >= winningScore) return;
+ const computerChoice = options[Math.floor(Math.random() * options.length)];
+ const winner = getWinner(playerChoice, computerChoice);
+ roundNumber++;
+ if (winner === "joueur") playerScore++;
+ if (winner === "ordinateur") computerScore++;
+ playerScoreElement.textContent = playerScore;
+ computerScoreElement.textContent = computerScore;
+ playerChoiceElement.textContent = `${symbols[playerChoice]} ${playerChoice}`;
+ computerChoiceElement.textContent = `${symbols[computerChoice]} ${computerChoice}`;
+ if (winner === "égalité") {
+ roundMessage.textContent = "Égalité !";
+ roundOutcome.textContent = "Aucun point marqué.";
+ } else if (winner === "joueur") {
+ roundMessage.textContent = "Bravo, manche gagnée !";
+ roundOutcome.textContent = "+1 point pour toi.";
+ } else {
+ roundMessage.textContent = "Manche perdue !";
+ roundOutcome.textContent = "+1 point pour l’ordinateur.";
+ }
+ if (historyList.querySelector(".empty")) historyList.innerHTML = "";
+ const item = document.createElement("li");
+ item.textContent = `Manche ${roundNumber} : ${playerChoice} contre ${computerChoice} — ${winner ===
+"égalité" ? "égalité" : winner === "joueur" ? "gagnée par le joueur" : "gagnée par l’ordinateur"}.`;
+ historyList.prepend(item);
+ if (playerScore === winningScore || computerScore === winningScore) {
+ roundMessage.textContent = playerScore === winningScore ? "■ Tu remportes la partie !" : "L’ordinateur
+remporte la partie.";
+ roundOutcome.textContent = "Partie terminée. Réinitialise pour rejouer.";
+ choiceButtons.forEach(button => button.disabled = true);
+ }
 }
-  }
-    choiceButtons.forEach((button) => {
-      button.disabled = true;
-    });
-// Écoute du clic sur chaque bouton de choix.
-choiceButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    play(button.dataset.choice);
-  });
+choiceButtons.forEach(button => {
+ button.addEventListener("click", () => playRound(button.dataset.choice));
 });
-// Réinitialisation complète de la partie.
 resetButton.addEventListener("click", () => {
-  playerScore = 0;
-  computerScore = 0;
-  finished = false;
-  playerScoreElement.textContent = "0";
-  computerScoreElement.textContent = "0";
-  roundResult.textContent = "Nouvelle partie. Bonne chance !";
-  roundResult.className = "round-result";
-  movesElement.textContent = "Vous : — · Ordinateur : —";
-  winnerElement.textContent = "";
-  historyElement.innerHTML = '<li class="empty">Aucune manche jouée.</li>';
-  choiceButtons.forEach((button) => {
-    button.disabled = false;
-  });
+ playerScore = 0;
+ computerScore = 0;
+ roundNumber = 0;
+ playerScoreElement.textContent = "0";
+ computerScoreElement.textContent = "0";
+ playerChoiceElement.textContent = "—";
+ computerChoiceElement.textContent = "—";
+ roundMessage.textContent = "À toi de jouer !";
+ roundOutcome.textContent = "Bonne chance !";
+ historyList.innerHTML = '<li class="empty">Aucune manche jouée.</li>';
+ choiceButtons.forEach(button => button.disabled = false);
 });
