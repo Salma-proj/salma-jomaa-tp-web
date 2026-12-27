@@ -1,141 +1,108 @@
 <!DOCTYPE html>
 <html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="CV et portfolio personnel." />
-    <title>Mon portfolio</title>
-    <link rel="stylesheet" href="css/style.css" />
-    <script src="js/script.js" defer></script>
-  </head>
-  <body>
-    <header class="topbar">
-      <a class="brand" href="#accueil">PN.</a
-      ><button
-        class="menu-toggle"
-        aria-label="Ouvrir
-le menu"
-        aria-expanded="false"
-      >
-        ■
-      </button>
-      <nav id="navigation">
-        <a href="#formation">Formation</a><a href="#experience">Expériences</a
-        ><a href="#competences">Compétences</a><a href="#projets">Projets</a
-        ><a href="#contact">Contact</a>
-      </nav>
-      <button id="theme-toggle" class="theme-button" type="button">
-        Mode sombre
-      </button>
-    </header>
-    <main>
-      <section class="intro section" id="accueil">
-        <div class="intro-text">
-          <p class="tag">Étudiant(e) · Développement web</p>
-          <h1>Bonjour, moi c’est <span>Prénom Nom</span>.</h1>
-          <p>
-            Je suis étudiant(e) à l’ESEN. Curieux(se), motivé(e) et passionné(e)
-            par le numérique, je développe progressivement mes compétences en
-            informatique et en création web.
-          </p>
-          <a class="button" href="#contact">Me contacter</a>
-        </div>
-        <div class="avatar" src="images/photo.jpg" alt="Photo de prenom nom">
-          Votre<br />photo
-        </div>
-      </section>
-      <section class="section" id="formation">
-        <h2>Formation</h2>
-        <article class="item">
-          <h3>Licence / parcours à compléter</h3>
-          <p class="muted">
-            ESEN – Université de la Manouba · 2026–Aujourd’hui
-          </p>
-          <p>
-            Présentez ici votre formation, les matières étudiées et vos
-            apprentissages.
-          </p>
-        </article>
-      </section>
-      <section class="section" id="experience">
-        <h2>Expériences et stages</h2>
-        <article class="item">
-          <h3>Expérience à compléter</h3>
-          <p class="muted">Organisation · Dates</p>
-          <p>
-            Décrivez une expérience, un stage, une activité associative ou
-            indiquez « Première expérience en cours de construction ».
-          </p>
-        </article>
-      </section>
-      <section class="section" id="competences">
-        <h2>Compétences</h2>
-        <div class="skills">
-          <div>
-            <span>HTML</span>
-            <div class="track"><i style="width: 75%"></i></div>
-          </div>
-          <div>
-            <span>CSS</span>
-            <div class="track"><i style="width: 65%"></i></div>
-          </div>
-          <div>
-            <span>JavaScript</span>
-            <div class="track"><i style="width: 45%"></i></div>
-          </div>
-          <div>
-            <span>Travail en équipe</span>
-            <div class="track"><i style="width: 80%"></i></div>
-          </div>
-        </div>
-      </section>
-      <section class="section" id="projets">
-        <h2>Projets</h2>
-        <div class="project-list">
-          <article class="item">
-            <h3>Mini-projets web</h3>
-            <p>
-              Portfolio, site de restaurant, application de tâches,
-              convertisseur et jeu interactif.
-            </p>
-          </article>
-        </div>
-      </section>
-      <section class="section" id="contact">
-        <h2>Contact</h2>
-        <p class="muted">
-          Remplissez le formulaire pour préparer un message. (La démonstration
-          valide les champs côté navigateur.)
-        </p>
-        <form id="contact-form" novalidate>
-          <label for="name">Nom complet</label
-          ><input
-            id="name"
-            name="name"
-            required
-            minlength="2"
-            autocomplete="name"
-          /><label for="email">Adresse e-mail</label
-          ><input
-            id="email"
-            name="email"
-            type="email"
-            required
-            autocomplete="email"
-          /><label for="message">Message</label
-          ><textarea
-            id="message"
-            name="message"
-            rows="5"
-            required
-            minlength="10"
-          ></textarea
-          ><button class="button" type="submit">Vérifier le message</button>
-          <p id="form-feedback" class="feedback" role="status"></p>
-        </form>
-      </section>
-    </main>
-    <footer>© <span id="year"></span> Prénom Nom · Portfolio personnel</footer>
-    <button id="back-top" arialabel="Retour en haut">↑</button>
-  </body>
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <meta name="description" content="CV et portfolio de Jomaa Salma, étudiante en Business Intelligence">
+ <title>Jomaa Salma | CV & Portfolio</title>
+ <link rel="stylesheet" href="css/style.css">
+ <script src="js/script.js" defer></script>
+</head>
+<body>
+ <header class="site-header" id="top">
+ <a class="brand" href="#accueil">JS<span>.</span></a>
+ <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">■</button>
+ <nav id="mainNav" aria-label="Navigation principale">
+ <a href="#profil">Profil</a><a href="#formation">Formation</a><a href="#experience">Expériences</a>
+ <a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#contact">Contact</a>
+ </nav>
+ <button class="theme-toggle" id="themeToggle" type="button">Mode sombre</button>
+ </header>
+ <main>
+ <section class="intro section" id="accueil">
+ <div class="intro-copy">
+ <p class="kicker">CV · Portfolio</p>
+ <h1>Jomaa <span>Salma</span></h1>
+ <h2>Étudiante en Business Intelligence</h2>
+ <p>Étudiante en deuxième année, intéressée par l’analyse des données, les systèmes décisionnels et la
+transformation des données en informations utiles à la prise de décision.</p>
+ <a class="button" href="#contact">Me contacter</a>
+ </div>
+ <div class="avatar" role="img" aria-label="Illustration abstraite avec les initiales JS"><span>JS</
+span></div>
+ </section>
+ <section class="section" id="profil">
+ <p class="kicker">01 — À propos</p><h2>Profil</h2>
+ <p class="narrow">Rigoureuse, curieuse et organisée, je souhaite développer mes compétences en
+informatique décisionnelle, en programmation et en visualisation des données. J’apprécie le travail en équipe
+et l’apprentissage par la pratique.</p>
+ </section>
+ <section class="section" id="formation">
+ <p class="kicker">02 — Parcours académique</p><h2>Formation</h2>
+ <article class="timeline-card"><span class="date">2025 – 2027 · En cours</span><h3>Licence — Business
+Intelligence</h3><p>École Supérieure de l’Économie Numérique (ESEN), La Manouba</p><small>Deuxième année ·
+Formation en informatique, bases de données, statistiques et systèmes d’information.</small></article>
+ <article class="timeline-card"><span class="date">2024 – 2025</span><h3>Baccalauréat</
+h3><p>Enseignement secondaire · Tunisie</p><small>Diplôme du baccalauréat — spécialité à compléter.</small></
+article>
+ </section>
+ <section class="section" id="experience">
+ <p class="kicker">03 — Expériences</p><h2>Expériences & activités</h2>
+ <article class="timeline-card"><span class="date">Projet académique</span><h3>Mini-projet de gestion et
+analyse de données</h3><p>Travail universitaire — exemple de projet pédagogique</p><small>Structuration d’un
+petit jeu de données, nettoyage simple et présentation des résultats sous forme de tableaux et graphiques.</
+small></article>
+ <p class="note">Les expériences ci-dessus sont des exemples pédagogiques à remplacer par tes
+expériences réelles avant toute candidature.</p>
+ </section>
+ <section class="section" id="competences">
+ <p class="kicker">04 — Savoir-faire</p><h2>Compétences</h2>
+ <div class="skills-grid">
+ <article class="skill"><div><strong>HTML & CSS</strong><span>Intermédiaire débutant</span></div><div
+class="track"><i data-level="65"></i></div></article>
+ <article class="skill"><div><strong>JavaScript</strong><span>Notions</span></div><div
+class="track"><i data-level="45"></i></div></article>
+ <article class="skill"><div><strong>SQL & bases de données</strong><span>Notions académiques</span></
+div><div class="track"><i data-level="50"></i></div></article>
+ <article class="skill"><div><strong>Excel & PowerPoint</strong><span>Bonnes bases</span></div><div
+class="track"><i data-level="70"></i></div></article>
+ <article class="skill"><div><strong>Analyse & visualisation</strong><span>En apprentissage</span></
+div><div class="track"><i data-level="55"></i></div></article>
+ <article class="skill"><div><strong>Travail en équipe</strong><span>Bonne capacité</span></div><div
+class="track"><i data-level="75"></i></div></article>
+ </div>
+ </section>
+ <section class="section" id="projets">
+ <p class="kicker">05 — Réalisations</p><h2>Projets académiques</h2>
+ <div class="project-grid">
+ <article class="project-card"><span>01</span><h3>CV interactif</h3><p>Création d’un portfolio
+responsive en HTML, CSS et JavaScript.</p></article>
+ <article class="project-card"><span>02</span><h3>Jeu web</h3><p>Développement d’un jeu
+Pierre–Feuille–Ciseaux avec gestion du score.</p></article>
+ <article class="project-card"><span>03</span><h3>Initiation aux données</h3><p>Exercices académiques
+de structuration et d’analyse de données.</p></article>
+ </div>
+ </section>
+ <section class="section contact-section" id="contact">
+ <p class="kicker">06 — Échangeons</p><h2>Contact</h2>
+ <p class="narrow">Pour une question, un projet universitaire ou une opportunité de stage, vous pouvez
+utiliser le formulaire ci-dessous.</p>
+ <form id="contactForm" novalidate>
+ <label for="name">Nom complet</label><input id="name" name="name" type="text" placeholder="Votre nom"
+required minlength="2">
+ <label for="email">Adresse e-mail</label><input id="email" name="email" type="email"
+placeholder="nom@exemple.com" required>
+ <label for="message">Message</label><textarea id="message" name="message" rows="5" placeholder="Votre
+message..." required minlength="10"></textarea>
+ <button class="button" type="submit">Valider le formulaire</button>
+ <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+ </form>
+ <p class="contact-details">La Manouba, Tunisie · salma.jomaa@example.com · +216 XX XXX XXX</p>
+ <p class="note">Coordonnées fictives de démonstration : remplace-les par tes coordonnées avant
+publication.</p>
+ </section>
+ </main>
+ <footer><p>© <span id="year"></span> Jomaa Salma · CV réalisé en HTML, CSS et JavaScript.</p><a
+href="#top">Retour en haut ↑</a></footer>
+</body>
 </html>
