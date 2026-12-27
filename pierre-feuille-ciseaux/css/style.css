@@ -1,221 +1,27 @@
-/* ===== Réglages généraux ===== */
-* {
-  box-sizing: border-box;
-}
-:root {
-  font-family: Arial, Helvetica, sans-serif;
-  color: #25243a;
-  background: #f3f4fb;
-}
-body {
-  min-height: 100vh;
-  margin: 0;
-  padding: 32px 16px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: linear-gradient(135deg, #eef0ff, #f9f7ff);
-}
-button {
-  font: inherit;
-}
-.game {
-  width: min(100%, 760px);
-  padding: 34px;
-  background: #ffffff;
-  border-radius: 24px;
-  box-shadow: 0 18px 55px rgba(38, 38, 80, 0.12);
-}
-.game-header {
-  text-align: center;
-}
-.eyebrow {
-  margin: 0 0 12px;
-  color: #6864bd;
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-h1 {
-  margin: 0;
-  color: #292746;
-  font-size: clamp(2rem, 6vw, 3.25rem);
-  line-height: 1.12;
-}
-.intro {
-  margin: 16px 0 28px;
-  color: #686779;
-}
-.scoreboard {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 28px;
-  margin: 24px 0;
-  padding: 20px;
-  background: #f6f6ff;
-  border-radius: 18px;
-}
-.score {
-  min-width: 110px;
-  display: grid;
-  gap: 6px;
-  text-align: center;
-  color: #66657a;
-}
-.score strong {
-  color: #514db0;
-  font-size: 2.7rem;
-}
-.versus {
-  color: #aaa8bd;
-  font-size: 0.85rem;
-  font-weight: 800;
-Page 3
-}
-.arena {
-  padding: 26px;
-  border: 1px solid #ecebfa;
-  border-radius: 20px;
-  text-align: center;
-}
-.arena h2,
-.history h2 {
-  margin: 0 0 20px;
-  font-size: 1.2rem;
-}
-.choices {
-  display: flex;
-  justify-content: center;
-  gap: 14px;
-}
-.choice {
-  width: 145px;
-  min-height: 130px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  border: 2px solid #e5e4f2;
-  border-radius: 16px;
-  color: #34324e;
-  background: #fff;
-  cursor: pointer;
-  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
-}
-.choice:hover:not(:disabled),
-.choice:focus-visible {
-  transform: translateY(-4px);
-  border-color: #7772d2;
-  background: #f8f7ff;
-  outline: none;
-}
-.choice:disabled {
-  cursor: not-allowed;
-  opacity: 0.55;
-}
-.choice-icon {
-  font-size: 2rem;
-}
-.round {
-  margin-top: 24px;
-  padding: 16px;
-  background: #f7f7fc;
-  border-radius: 14px;
-}
-.round-result {
-  margin: 0 0 8px;
-  font-weight: 700;
-}
-.moves {
-  margin: 0;
-  color: #777589;
-  font-size: 0.92rem;
-}
-.winner {
-  min-height: 1.5em;
-  margin: 14px 0 0;
-  color: #26734a;
-  font-weight: 700;
-}
-.actions {
-  margin: 20px 0 28px;
-  text-align: center;
-}
-.reset-button {
-  padding: 12px 22px;
-  border: 0;
-  border-radius: 999px;
-  color: #fff;
-  background: #514db0;
-  font-weight: 700;
-  cursor: pointer;
-Page 4
-}
-  transition: background 0.18s ease, transform 0.18s ease;
-.reset-button:hover,
-.reset-button:focus-visible {
-  background: #3e3a91;
-  transform: translateY(-2px);
-  outline: 3px solid #d9d7ff;
-}
-.history {
-  padding-top: 22px;
-  border-top: 1px solid #ecebf4;
-}
-.history h2 {
-  margin-bottom: 12px;
-}
-#history {
-  margin: 0;
-  padding-left: 24px;
-  color: #555469;
-}
-#history li {
-  padding: 7px 0;
-}
-#history .empty {
-  color: #89879a;
-  list-style: none;
-}
-.game-footer {
-  margin-top: 24px;
-  color: #9290a3;
-  font-size: 0.85rem;
-  text-align: center;
-}
-/* Adaptation aux petits écrans */
-@media (max-width: 520px) {
-  body {
-    padding: 16px 10px;
-    align-items: flex-start;
-  }
-  .game {
-    padding: 22px 16px;
-    border-radius: 18px;
-  }
-  .scoreboard {
-    gap: 12px;
-    padding: 16px 8px;
-  }
-  .score strong {
-    font-size: 2.2rem;
-  }
-  .arena {
-    padding: 20px 12px;
-  }
-  .choices {
-    gap: 8px;
-  }
-  .choice {
-    width: 33.333%;
-    min-height: 108px;
-    padding: 8px 4px;
-    font-size: 0.9rem;
-  }
-  .choice-icon {
-    font-size: 1.7rem;
-  }
-}
+:root{--bg:#f3f5fb;--ink:#1b2340;--muted:#6d7690;--purple:#6558d3;--surface:#fff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#e7e4ff,
+transparent 42%),var(--bg);font-family:Arial,sans-serif;color:var(--ink);padding:28px 16px}
+.game-shell{max-width:850px;margin:auto}.back-link{color:var(--purple);text-decoration:none;font-weight:700}.
+game-header{text-align:center;padding:25px 0 10px}.eyebrow{text-transform:uppercase;letter-spacing:.15em;fontsize:.75rem;color:var(--purple);font-weight:700}
+h1{font-size:clamp(2rem,6vw,3.3rem);margin:10px 0}h1 span{color:var(--purple)}.game-header>p:last-child,.hint{
+color:var(--muted)}
+.scoreboard{max-width:360px;margin:22px auto;display:flex;align-items:center;justify-content:center;gap:35px;
+background:var(--surface);border-radius:18px;padding:15px;box-shadow:0 10px 35px #252d5010}.scoreboard
+article{text-align:center}.scoreboard p{margin:0;color:var(--muted)}.scoreboard strong{font-size:2.3rem}.
+score-divider{font-size:2rem;color:#c4c8d6}
+.arena,.history{background:var(--surface);border-radius:20px;padding:28px;margin:20px 0;box-shadow:0 12px
+35px #252d5010;text-align:center}.arena h2{margin:0}.choices{display:flex;justify-content:center;gap:16px;
+margin:25px 0;flex-wrap:wrap}
+.choice{width:145px;padding:18px 10px;border:2px solid #e8e9f2;border-radius:16px;background:#fff;color:var(--
+ink);cursor:pointer;transition:transform .18s,border-color .18s,background .18s}.choice:hover:not(:disabled){
+transform:translateY(-5px);border-color:var(--purple);background:#f8f7ff}.choice span{display:block;font-size:
+2.7rem;margin-bottom:7px}.choice b{font-size:1rem}.choice:disabled{opacity:.45;cursor:not-allowed}
+.round-result{background:#f7f7fc;border-radius:13px;padding:12px;margin:0 auto;max-width:430px}.round-result
+p{margin:7px}.outcome{font-weight:700;color:var(--purple)}.reset-button{margin-top:18px;padding:11px 18px;
+border:0;border-radius:10px;background:var(--ink);color:white;font-weight:700;cursor:pointer}.reset-button:
+hover{background:var(--purple)}
+.history{text-align:left}.history h2{text-align:center;font-size:1.25rem}.history ol{padding-left:25px;color:
+var(--muted)}.history li{padding:5px}.empty{list-style:none;text-align:center;padding:10px}footer{text-align:
+center;color:var(--muted);font-size:.82rem;padding:15px}
+@media(max-width:520px){.arena,.history{padding:20px 14px}.choice{width:calc(33.3% - 12px);min-width:90px;
+padding:13px 5px}.choice span{font-size:2.2rem}.scoreboard{gap:25px}}
