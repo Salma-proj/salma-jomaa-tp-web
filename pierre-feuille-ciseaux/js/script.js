@@ -1,144 +1,105 @@
 "use strict";
-// Les choix possibles et leurs symboles.
-const choices = ["pierre", "feuille", "ciseaux"];
-const symbols = { pierre: "n", feuille: "n", ciseaux: ",n" };
-const labels = { pierre: "Pierre", feuille: "Feuille", ciseaux: "Ciseaux" };
-// Récupération des éléments HTML.
-const choiceButtons = document.querySelectorAll(".choice");
-const resetButton = document.getElementById("resetButton");
-const playerScoreView = document.getElementById("playerScore");
-const computerScoreView = document.getElementById("computerScore");
-const playerEmoji = document.getElementById("playerEmoji");
-const computerEmoji = document.getElementById("computerEmoji");
-const playerChoiceView = document.getElementById("playerChoice");
-const computerChoiceView = document.getElementById("computerChoice");
-const roundTitle = document.getElementById("roundTitle");
-const resultView = document.getElementById("result");
-const roundNumberView = document.getElementById("roundNumber");
-const historyList = document.getElementById("historyList");
-const historyCount = document.getElementById("historyCount");
-const gameMessage = document.getElementById("gameMessage");
-// État de la partie.
-let playerScore = 0;
-let computerScore = 0;
-let roundNumber = 0;
-let gameOver = false;
-const targetScore = 5;
-// L'ordinateur choisit au hasard un des trois coups.
-function getComputerChoice() {
-  const index = Math.floor(Math.random() * choices.length);
-  return choices[index];
+// Score à atteindre pour gagner la partie
+const SCORE_MAX = 5;
+// Les choix possibles : nom affiché et choix battu
+const CHOIX = {
+    pierre: { nom: "Pierre", bat: "ciseaux" },
+    feuille: { nom: "Feuille", bat: "pierre" },
+    ciseaux: { nom: "Ciseaux", bat: "feuille" }
+};
+// Messages affichés selon le résultat d'une manche
+const MESSAGES = {
+    gagne: "Gagné !",
+    perdu: "Perdu !",
+    egalite: "Égalité !"
+};
+// Éléments de la page (DOM)
+const boutonsChoix = document.querySelectorAll(".btn-choix");
+const boutonRejouer = document.querySelector("#btn-rejouer");
+const zoneScoreJoueur = document.querySelector("#score-joueur");
+const zoneScoreOrdinateur = document.querySelector("#score-ordinateur");
+const zoneDetails = document.querySelector("#details");
+const zoneMessage = document.querySelector("#message");
+const listeHistorique = document.querySelector("#liste-historique");
+let scoreJoueur = 0;
+let scoreOrdinateur = 0;
+// L'ordinateur choisit au hasard
+function choixOrdinateur() {
+    const cles = Object.keys(CHOIX);
+    const indice = Math.floor(Math.random() * cles.length);
+    return cles[indice];
 }
-// Retourne "win", "lose" ou "draw".
-function getResult(player, computer) {
-  if (player === computer) return "draw";
-  const playerWins =
-    (player === "pierre" && computer === "ciseaux") ||
-    (player === "feuille" && computer === "pierre") ||
-    (player === "ciseaux" && computer === "feuille");
-  return playerWins ? "win" : "lose";
+// Renvoie "gagne", "perdu" ou "egalite"
+function determinerResultat(joueur, ordinateur) {
+    if (joueur === ordinateur) {
+        return "egalite";
+    }
+    return CHOIX[joueur].bat === ordinateur ? "gagne" : "perdu";
 }
-// Affiche les deux choix.
-function showChoices(player, computer) {
-  playerEmoji.textContent = symbols[player];
-  computerEmoji.textContent = symbols[computer];
-  playerChoiceView.textContent = labels[player];
-  computerChoiceView.textContent = labels[computer];
+// Met à jour les deux scores à l'écran
+function afficherScores() {
+    zoneScoreJoueur.textContent = scoreJoueur;
+    zoneScoreOrdinateur.textContent = scoreOrdinateur;
 }
-// Ajoute une manche en haut de l'historique.
-function addHistory(player, computer, result) {
-  const row = document.createElement("li");
-  const description = document.createElement("span");
-  const outcome = document.createElement("span");
-  description.textContent =
-    "Manche " + roundNumber + " : " + labels[player] +
-    " contre " + labels[computer];
-  outcome.className = "outcome";
-  outcome.textContent =
-    result === "win" ? "Gagnée" :
-    result === "lose" ? "Perdue" : "Égalité";
-  row.append(description, outcome);
-  const emptyMessage = historyList.querySelector(".empty");
-  if (emptyMessage) emptyMessage.remove();
-  historyList.prepend(row);
-  historyCount.textContent =
-    roundNumber + (roundNumber > 1 ? " manches" : " manche");
+// Relance l'animation CSS du message
+function animerMessage() {
+    zoneMessage.classList.remove("animation");
+    void zoneMessage.offsetWidth; // force le navigateur à recalculer
+    zoneMessage.classList.add("animation");
 }
-// Met à jour les scores dans la page.
-function updateScores() {
-  playerScoreView.textContent = playerScore;
-  computerScoreView.textContent = computerScore;
+// Ajoute une manche en haut de l'historique
+function ajouterHistorique(texte) {
+    const element = document.createElement("li");
+    element.textContent = texte;
+    listeHistorique.prepend(element);
 }
-// Vérifie si un joueur a atteint 5 points.
-function checkGameOver() {
-  if (playerScore < targetScore && computerScore < targetScore) return;
-  gameOver = true;
-  if (playerScore === targetScore) {
-    roundTitle.textContent = "Bravo ! Tu as gagné la partie !";
-    resultView.textContent = "Félicitations, tu as atteint 5 points.";
-    gameMessage.textContent = "Partie gagnée ! Clique sur recommencer pour rejouer.";
-  } else {
-    roundTitle.textContent = "L'ordinateur a gagné la partie.";
-    resultView.textContent = "Essaie encore, tu peux prendre ta revanche !";
-    gameMessage.textContent = "Partie terminée. Clique sur recommencer pour rejouer.";
-  }
-  // Les boutons sont désactivés seulement après la fin de la partie.
-  choiceButtons.forEach(function (button) {
-
-    button.disabled = true;
-  });
+// Active ou désactive les trois boutons de choix
+function bloquerBoutons(etat) {
+    boutonsChoix.forEach((bouton) => {
+        bouton.disabled = etat;
+    });
 }
-// Fonction appelée quand la joueuse clique sur un choix.
-function playRound(playerChoice) {
-  if (gameOver) return;
-  if (!choices.includes(playerChoice)) return;
-  const computerChoice = getComputerChoice();
-  const result = getResult(playerChoice, computerChoice);
-  roundNumber += 1;
-  showChoices(playerChoice, computerChoice);
-  resultView.className = "result";
-  if (result === "win") {
-    playerScore += 1;
-    resultView.textContent = "Bravo ! Tu gagnes cette manche.";
-    resultView.classList.add("win");
-  } else if (result === "lose") {
-    computerScore += 1;
-    resultView.textContent = "L'ordinateur gagne cette manche.";
-    resultView.classList.add("lose");
-  } else {
-    resultView.textContent = "Égalité ! Aucun point n'est ajouté.";
-  }
-  updateScores();
-  addHistory(playerChoice, computerChoice, result);
-  roundNumberView.textContent = "Manche " + (roundNumber + 1);
-  checkGameOver();
+// Termine la partie quand un des deux atteint SCORE_MAX
+function verifierFinPartie() {
+    if (scoreJoueur < SCORE_MAX && scoreOrdinateur < SCORE_MAX) {
+        return;
+    }
+    zoneMessage.textContent = scoreJoueur === SCORE_MAX
+        ? "Vous avez remporté la partie !"
+        : "L'ordinateur remporte la partie !";
+    bloquerBoutons(true);
 }
-// Chaque bouton possède un événement click.
-choiceButtons.forEach(function (button) {
-  button.addEventListener("click", function () {
-    playRound(button.dataset.choice);
-  });
+// Déroulement d'une manche
+function jouer(joueur) {
+    const ordinateur = choixOrdinateur();
+    const resultat = determinerResultat(joueur, ordinateur);
+    if (resultat === "gagne") {
+        scoreJoueur++;
+    } else if (resultat === "perdu") {
+        scoreOrdinateur++;
+    }
+    const details = `Vous : ${CHOIX[joueur].nom} | `
+        + `Ordinateur : ${CHOIX[ordinateur].nom}`;
+    zoneDetails.textContent = details;
+    zoneMessage.textContent = MESSAGES[resultat];
+    zoneMessage.className = resultat;
+    afficherScores();
+    ajouterHistorique(`${details} → ${MESSAGES[resultat]}`);
+    verifierFinPartie();
+    animerMessage();
+}
+// Remet la partie à zéro
+function reinitialiser() {
+    scoreJoueur = 0;
+    scoreOrdinateur = 0;
+    afficherScores();
+    zoneDetails.textContent = "La partie n'a pas encore commencé.";
+    zoneMessage.textContent = "À vous de jouer !";
+    zoneMessage.className = "";
+    listeHistorique.replaceChildren();
+    bloquerBoutons(false);
+}
+// Événements
+boutonsChoix.forEach((bouton) => {
+    bouton.addEventListener("click", () => jouer(bouton.dataset.choix));
 });
-// Réinitialisation de tous les éléments de la partie.
-resetButton.addEventListener("click", function () {
-  playerScore = 0;
-  computerScore = 0;
-  roundNumber = 0;
-  gameOver = false;
-  updateScores();
-  playerEmoji.textContent = "?";
-  computerEmoji.textContent = "?";
-  playerChoiceView.textContent = "En attente";
-  computerChoiceView.textContent = "En attente";
-  roundTitle.textContent = "À toi de jouer !";
-  resultView.textContent = "Nouvelle partie : bonne chance !";
-  resultView.className = "result";
-  roundNumberView.textContent = "Manche 1";
-  historyList.innerHTML = '<li class="empty">Les résultats apparaîtront ici.</li>';
-  historyCount.textContent = "0 manche";
-  gameMessage.textContent = "Objectif : atteindre 5 points.";
-  choiceButtons.forEach(function (button) {
-    button.disabled = false;
-  });
-});
-
