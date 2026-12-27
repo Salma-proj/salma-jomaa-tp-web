@@ -1,45 +1,62 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
- <meta charset="UTF-8">
- <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <meta name="description" content="Jeu Pierre Feuille Ciseaux contre l'ordinateur">
- <title>Pierre – Feuille – Ciseaux</title>
- <link rel="stylesheet" href="css/style.css">
- <script src="js/script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pierre - Feuille - Ciseaux | Jomaa Salma</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
 </head>
 <body>
- <main class="game-shell">
- <a class="back-link" href="../index.html">← Retour aux projets</a>
- <header class="game-header">
- <p class="eyebrow">Mini-jeu JavaScript</p><h1>Pierre <span>·</span> Feuille <span>·</span> Ciseaux</h1>
- <p>Choisis ton coup et défie l’ordinateur. Le premier à 5 points gagne !</p>
- </header>
- <section class="scoreboard" aria-label="Scores">
- <article><p>Joueur</p><strong id="playerScore">0</strong></article>
- <div class="score-divider">:</div>
- <article><p>Ordinateur</p><strong id="computerScore">0</strong></article>
- </section>
- <section class="arena">
- <h2 id="roundMessage" aria-live="polite">À toi de jouer !</h2>
- <p class="hint">Sélectionne une option :</p>
- <div class="choices">
- <button class="choice" data-choice="pierre" type="button"><span>■</span><b>Pierre</b></button>
- <button class="choice" data-choice="feuille" type="button"><span>■</span><b>Feuille</b></button>
- <button class="choice" data-choice="ciseaux" type="button"><span>✌■</span><b>Ciseaux</b></button>
- </div>
- <div class="round-result">
- <p>Ton choix : <strong id="playerChoice">—</strong></p>
- <p>Choix ordinateur : <strong id="computerChoice">—</strong></p>
- <p id="roundOutcome" class="outcome">Bonne chance !</p>
- </div>
- <button id="resetButton" class="reset-button" type="button">Réinitialiser la partie</button>
- </section>
- <section class="history">
- <h2>Historique des manches</h2>
- <ol id="historyList"><li class="empty">Aucune manche jouée.</li></ol>
- </section>
- <footer>Projet réalisé par Jomaa Salma · HTML / CSS / JavaScript</footer>
- </main>
+  <main class="game">
+    <header class="header">
+      <p class="eyebrow">MINI-JEU INTERACTIF</p>
+      <h1>Pierre · Feuille · Ciseaux</h1>
+      <p>Choisis ton coup. Le premier à 5 points gagne !</p>
+    </header>
+    <section class="scores" aria-label="Scores">
+      <div class="score"><span>TOI</span><strong id="playerScore">0</strong></div>
+      <b>VS</b>
+      <div class="score"><span>ORDINATEUR</span><strong id="computerScore">0</strong></div>
+    </section>
+    <section class="arena">
+      <h2 id="roundTitle">À toi de jouer !</h2>
+      <p class="hint">Clique sur Pierre, Feuille ou Ciseaux.</p>
+      <div class="choices">
+        <button class="choice" type="button" data-choice="pierre">
+          <span>n</span><b>Pierre</b>
+        </button>
+        <button class="choice" type="button" data-choice="feuille">
+          <span>n</span><b>Feuille</b>
+        </button>
+        <button class="choice" type="button" data-choice="ciseaux">
+          <span>,n</span><b>Ciseaux</b>
+        </button>
+      </div>
+      <div class="duel" aria-live="polite">
+        <div>
+          <small>TON CHOIX</small>
+          <strong id="playerEmoji">?</strong>
+          <span id="playerChoice">En attente</span>
+        </div>
+        <b>F</b>
+        <div>
+          <small>CHOIX ORDINATEUR</small>
+          <strong id="computerEmoji">?</strong>
+          <span id="computerChoice">En attente</span>
+        </div>
+      </div>
+      <p id="result" class="result" role="status">Bonne chance, Salma !</p>
+      <p id="roundNumber" class="hint">Manche 1</p>
+    </section>
+    <section class="history">
+      <h2>Historique <small id="historyCount">0 manche</small></h2>
+      <ol id="historyList"><li class="empty">Les résultats apparaîtront ici.</li></ol>
+    </section>
+    <footer>
+      <button id="resetButton" class="reset" type="button">n Recommencer la partie</button>
+      <p id="gameMessage">Objectif : atteindre 5 points.</p>
+    </footer>
+  </main>
 </body>
 </html>
