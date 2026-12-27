@@ -84,8 +84,7 @@ function checkGameOver() {
   }
   // Les boutons sont désactivés seulement après la fin de la partie.
   choiceButtons.forEach(function (button) {
-Page 4
-Jomaa Salma — Pierre / Feuille / Ciseaux
+
     button.disabled = true;
   });
 }
