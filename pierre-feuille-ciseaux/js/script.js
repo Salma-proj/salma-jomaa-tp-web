@@ -103,4 +103,4 @@ function reinitialiser() {
 boutonsChoix.forEach((bouton) => {
     bouton.addEventListener("click", () => jouer(bouton.dataset.choix));
 });
-boutonRejouer.addEventListener("click", reinitialiser)
+boutonRejouer.addEventListener("click", reinitialiser);
