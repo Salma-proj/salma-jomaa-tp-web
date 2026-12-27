@@ -1,4 +1,3 @@
-"use strict";
 // Score à atteindre pour gagner la partie
 const SCORE_MAX = 5;
 // Les choix possibles : nom affiché et choix battu
@@ -103,3 +102,4 @@ function reinitialiser() {
 boutonsChoix.forEach((bouton) => {
     bouton.addEventListener("click", () => jouer(bouton.dataset.choix));
 });
+boutonRejouer.addEventListener("click", reinitialiser);
